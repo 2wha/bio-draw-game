@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bio Draw Game</title>
+<script src="phaser.js"></script>
+</head>
+<body>
+
+<script>
+
+const words = [
+"Heart",
+"Fish",
+"Flower",
+"Cell",
+"Leaf",
+"DNA",
+"Eye",
+"Tree"
+];
+
+let randomWord = words[Math.floor(Math.random() * words.length)];
+
+const config = {
+type: Phaser.AUTO,
+width: 1000,
+height: 700,
+backgroundColor: "#ffffff",
+scene: {
+create: create
+}
+};
+
+const game = new Phaser.Game(config);
+
+let graphics;
+let isDrawing = false;
+let currentColor = 0x000000;
+
+function create() {
+
+graphics = this.add.graphics();
+
+// คำสุ่ม
+this.add.text(20, 20, "Draw: " + randomWord, {
+fontSize: "32px",
+color: "#000000"
+});
+
+// วาดเส้น
+this.input.on("pointerdown", () => {
+isDrawing = true;
+});
+
+this.input.on("pointerup", () => {
+isDrawing = false;
+});
+
+this.input.on("pointermove", function (pointer) {
+
+if (isDrawing) {
+
+graphics.lineStyle(4, currentColor);
+
+graphics.beginPath();
+graphics.moveTo(pointer.prevPosition.x, pointer.prevPosition.y);
+graphics.lineTo(pointer.x, pointer.y);
+graphics.strokePath();
+}
+});
+
+// ปุ่มสีแดง
+this.add.text(20, 80, "RED", {
+fontSize: "24px",
+backgroundColor: "#ff0000",
+color: "#ffffff",
+padding: { x: 10, y: 5 }
+})
+.setInteractive()
+.on("pointerdown", function () {
+currentColor = 0xff0000;
+});
+
+// ปุ่มสีน้ำเงิน
+this.add.text(100, 80, "BLUE", {
+fontSize: "24px",
+backgroundColor: "#0000ff",
+color: "#ffffff",
+padding: { x: 10, y: 5 }
+})
+.setInteractive()
+.on("pointerdown", function () {
+currentColor = 0x0000ff;
+});
+
+// ปุ่มสีเขียว
+this.add.text(190, 80, "GREEN", {
+fontSize: "24px",
+backgroundColor: "#00aa00",
+color: "#ffffff",
+padding: { x: 10, y: 5 }
+})
+.setInteractive()
+.on("pointerdown", function () {
+currentColor = 0x00aa00;
+});
+
+// ปุ่มลบ
+this.add.text(300, 80, "CLEAR", {
+fontSize: "24px",
+backgroundColor: "#cccccc",
+color: "#000000",
+padding: { x: 10, y: 5 }
+})
+.setInteractive()
+.on("pointerdown", function () {
+graphics.clear();
+});
+
+}
+
+</script>
+
+</body>
+</html>
